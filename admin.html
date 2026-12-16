@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | SHRESTHA TOPUP CENTER</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <main class="admin-container">
+    <h1>SHRESTHA TOPUP CENTER</h1>
+    <p>Secure Admin Panel</p>
+
+    <section id="loginSection">
+      <h2>Admin Sign In</h2>
+
+      <form id="loginForm">
+        <label for="email">Admin Email</label>
+        <input
+          id="email"
+          type="email"
+          placeholder="Enter admin email"
+          required
+        >
+
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          placeholder="Enter admin password"
+          required
+        >
+
+        <button type="submit">SIGN IN</button>
+      </form>
+    </section>
+
+    <section id="dashboard" hidden>
+      <h2>Customer Orders</h2>
+      <button id="logoutButton" type="button">Logout</button>
+      <p id="statusMessage"></p>
+      <div id="ordersList"></div>
+    </section>
+
+    <p id="message"></p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="admin.js"></script>
+
+</body>
+</html>
