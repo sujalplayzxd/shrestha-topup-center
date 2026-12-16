@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Packages | Shrestha Topup Center</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #090b11;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      padding: 18px 6%;
+      background: #11141e;
+      border-bottom: 1px solid #292d3a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header a { color: white; text-decoration: none; }
+    .brand { font-weight: bold; color: #ff405d; }
+    main { max-width: 1050px; margin: 35px auto; padding: 15px; }
+    .game-title { text-align: center; margin-bottom: 25px; }
+    .game-title h1 { color: #ff405d; }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 13px;
+    }
+    .product-card {
+      background: #171b27;
+      border: 1px solid #303747;
+      border-radius: 10px;
+      padding: 17px;
+      text-align: center;
+    }
+    .product-card.selected { border: 2px solid #ff405d; }
+    .product-card h3 { font-size: 16px; }
+    .price { color: #3185ff; font-weight: bold; font-size: 19px; }
+    button {
+      background: #ff405d;
+      color: white;
+      border: 0;
+      padding: 11px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover { opacity: .85; }
+    .product-card button { width: 100%; margin-top: 8px; }
+    .order-box {
+      max-width: 520px;
+      margin: 35px auto;
+      padding: 22px;
+      background: #171b27;
+      border: 1px solid #303747;
+      border-radius: 12px;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0 16px;
+      border: 1px solid #394154;
+      background: #0d1018;
+      color: white;
+      border-radius: 6px;
+    }
+    .payment-buttons { display: flex; gap: 10px; }
+    .payment-buttons button { flex: 1; }
+    .payment-buttons button.active { background: #168b57; }
+    #qrPayment { margin-top: 15px; text-align: center; }
+    #qrImage { max-width: 190px; width: 100%; }
+    #message { margin-top: 15px; color: #46d99a; overflow-wrap: anywhere; }
+    #total { font-size: 21px; text-align: center; }
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #11141e;
+      color: #999;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="brand">🔥 SHRESTHA TOPUP</a>
+  <a href="index.html">← Back Home</a>
+</header>
+
+<main>
+  <div class="game-title">
+    <h1 id="gameTitle">GAME PACKAGES</h1>
+    <p>Select your package and complete your order.</p>
+  </div>
+
+  <div id="productsList" class="products-grid"></div>
+
+  <section class="order-box">
+    <h2>📋 Order Details</h2>
+
+    <p>Selected Package:</p>
+    <strong id="selectedPackage">Please select a package.</strong>
+
+    <p id="uidLabel">Player UID / Username</p>
+    <input id="uid" placeholder="Enter your Player ID">
+
+    <p>Nickname (optional)</p>
+    <input id="nickname" placeholder="Enter nickname">
+
+    <h3 id="total">Total: Rs. 0</h3>
+
+    <h3>💳 Payment Methods</h3>
+    <div class="payment-buttons">
+      <button type="button" data-payment="eSewa">eSewa</button>
+      <button type="button" data-payment="Khalti">Khalti</button>
+    </div>
+
+    <div id="qrPayment" hidden>
+      <h3 id="qrTitle"></h3>
+      <img id="qrImage" alt="Payment QR code" hidden>
+      <p id="qrAccount">Sujal Shrestha</p>
+    </div>
+
+    <form id="orderForm">
+      <p>Upload payment screenshot</p>
+      <input type="file" id="paymentReceipt"
+        accept="image/jpeg,image/png,image/webp" required>
+
+      <button type="submit" style="width:100%">
+        SUBMIT ORDER
+      </button>
+    </form>
+
+    <p id="message" role="status"></p>
+  </section>
+</main>
+
+<footer>
+  🔥 SHRESTHA TOPUP CENTER
+  <p>Trusted Gaming Top-Up Store</p>
+</footer>
+
+<!-- Keep your existing Supabase initialization script before this file. -->
+<script src="script.js"></script>
+
+</body>
+</html>
