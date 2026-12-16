@@ -1,1 +1,422 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHRESTHA TOPUP CENTER | Gaming Store</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #090b10;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header {
+  height: 70px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #10131b;
+  border-bottom: 1px solid #292d38;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: .5px;
+}
+
+.logo span {
+  color: #ff424e;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  font-size: 14px;
+  color: #c7c9d1;
+}
+
+nav a:hover {
+  color: #ff4655;
+}
+
+.login {
+  background: #ff354b;
+  color: white;
+  padding: 11px 20px;
+  border-radius: 7px;
+  font-weight: bold;
+}
+
+.container {
+  width: 90%;
+  max-width: 1250px;
+  margin: auto;
+}
+
+/* HERO */
+
+.hero {
+  margin: 30px auto;
+  min-height: 290px;
+  border: 1px solid #343747;
+  border-radius: 12px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 80% 50%, #66213b 0%, transparent 42%),
+    linear-gradient(110deg, #171a29, #090b12 65%, #27101c);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40px 7%;
+  position: relative;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.trust {
+  color: #ff6470;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 5vw, 55px);
+  line-height: 1.12;
+  margin-bottom: 15px;
+}
+
+.hero h1 span {
+  color: #ff4655;
+}
+
+.hero p {
+  color: #b8bbc8;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 23px;
+}
+
+.buy-btn {
+  display: inline-block;
+  background: #ff354b;
+  padding: 13px 25px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.hero-art {
+  font-size: 125px;
+  filter: drop-shadow(0 0 25px #ff354b);
+  padding-right: 8%;
+}
+
+/* SERVICE INFO */
+
+.info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 20px 0 38px;
+}
+
+.info div {
+  background: #151923;
+  border: 1px solid #292e3a;
+  border-radius: 7px;
+  padding: 15px;
+  font-size: 12px;
+  color: #c4c7d0;
+  text-align: center;
+}
+
+.info strong {
+  color: white;
+}
+
+/* CATEGORIES */
+
+.section-heading {
+  margin-bottom: 22px;
+}
+
+.section-heading h2 {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.section-heading h2 span {
+  color: #ff4655;
+}
+
+.section-heading p {
+  color: #9297a5;
+  font-size: 13px;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 17px;
+  margin-bottom: 45px;
+}
+
+.category {
+  display: block;
+  background: #141822;
+  border: 1px solid #292e3a;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: .25s;
+}
+
+.category:hover {
+  transform: translateY(-5px);
+  border-color: #ff4655;
+  box-shadow: 0 8px 25px #ff354b22;
+}
+
+.category-art {
+  height: 155px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 66px;
+  position: relative;
+}
+
+.freefire {
+  background: linear-gradient(140deg, #451a29, #171a29);
+}
+
+.roblox {
+  background: linear-gradient(140deg, #30333d, #171a29);
+}
+
+.unipin {
+  background: linear-gradient(140deg, #172d43, #151a29);
+}
+
+.pubg {
+  background: linear-gradient(140deg, #51401b, #171a29);
+}
+
+.category-info {
+  padding: 15px;
+}
+
+.category-info h3 {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.category-info p {
+  font-size: 11px;
+  color: #9ba1ae;
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+
+.view-btn {
+  display: block;
+  text-align: center;
+  padding: 10px;
+  background: #272d3a;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* FOOTER */
+
+footer {
+  border-top: 1px solid #292e3a;
+  background: #10131b;
+  padding: 30px 6%;
+  text-align: center;
+  color: #9297a5;
+  font-size: 12px;
+  line-height: 2;
+}
+
+footer strong {
+  color: white;
+}
+
+@media(max-width: 750px) {
+  header {
+    padding: 0 4%;
+  }
+
+  .logo {
+    font-size: 15px;
+  }
+
+  nav {
+    gap: 10px;
+    font-size: 11px;
+  }
+
+  nav a:nth-child(2),
+  nav a:nth-child(3) {
+    display: none;
+  }
+
+  .login {
+    padding: 9px 12px;
+  }
+
+  .hero {
+    min-height: 240px;
+    padding: 25px 6%;
+  }
+
+  .hero-art {
+    font-size: 75px;
+    padding: 0;
+  }
+
+  .info {
+    grid-template-columns: 1fr;
+  }
+
+  .categories {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .category-art {
+    height: 120px;
+    font-size: 52px;
+  }
+}
+
+@media(max-width: 380px) {
+  .hero-art {
+    display: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🔥 SHRESTHA <span>TOPUP</span></div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="#categories">Services</a>
+    <a href="#support">Support</a>
+    <a class="login" href="login.html">Login</a>
+  </nav>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="trust">TRUSTED • CHEAPEST • FASTEST</div>
+
+      <h1>LEVEL UP<br>YOUR <span>GAME!</span></h1>
+
+      <p>
+        Your trusted gaming top-up store.<br>
+        Choose your favourite game and get started.
+      </p>
+
+      <a href="#categories" class="buy-btn">EXPLORE SERVICES →</a>
+    </div>
+
+    <div class="hero-art">💎</div>
+  </section>
+
+  <section class="info">
+    <div>🛡️ <strong>Trusted Service</strong><br>Reliable ordering</div>
+    <div>📦 <strong>Order Tracking</strong><br>Track your orders</div>
+    <div>🎧 <strong>Customer Support</strong><br>We're here to help</div>
+  </section>
+
+  <section id="categories">
+
+    <div class="section-heading">
+      <h2>🔥 GAME & DIGITAL <span>TOP UP</span></h2>
+      <p>Choose a service to explore available packages.</p>
+    </div>
+
+    <div class="categories">
+
+      <a href="freefire.html" class="category">
+        <div class="category-art freefire">💎</div>
+        <div class="category-info">
+          <h3>FREE FIRE BD</h3>
+          <p>Diamonds & Memberships</p>
+          <span class="view-btn">VIEW PACKAGES →</span>
+        </div>
+      </a>
+
+      <a href="roblox.html" class="category">
+        <div class="category-art roblox">🟥</div>
+        <div class="category-info">
+          <h3>ROBLOX</h3>
+          <p>Robux top-up</p>
+          <span class="view-btn">VIEW PACKAGES →</span>
+        </div>
+      </a>
+
+      <a href="unipin.html" class="category">
+        <div class="category-art unipin">🎟️</div>
+        <div class="category-info">
+          <h3>UNIPIN VOUCHER</h3>
+          <p>Digital gaming vouchers</p>
+          <span class="view-btn">VIEW PACKAGES →</span>
+        </div>
+      </a>
+
+      <a href="pubg.html" class="category">
+        <div class="category-art pubg">🎮</div>
+        <div class="category-info">
+          <h3>PUBG MOBILE</h3>
+          <p>UC packages</p>
+          <span class="view-btn">VIEW PACKAGES →</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+</main>
+
+<footer id="support">
+  <strong>🔥 SHRESTHA TOPUP CENTER</strong>
+  <p>Trusted Gaming Top-Up Store</p>
+  <p>Free Fire BD • Roblox • UniPin • PUBG Mobile</p>
+  <p>Customer Support | Order Assistance</p>
+  <p>© 2026 SHRESTHA TOPUP CENTER. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
