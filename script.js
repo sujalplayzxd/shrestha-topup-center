@@ -1,55 +1,63 @@
 
 const packages = [
-  // FREE FIRE DIAMONDS
-  { game: "Free Fire", name: "25 Diamonds", price: 30 },
-  { game: "Free Fire", name: "50 Diamonds", price: 55 },
-  { game: "Free Fire", name: "115 Diamonds", price: 105 },
-  { game: "Free Fire", name: "240 Diamonds", price: 210 },
-  { game: "Free Fire", name: "480 Diamonds", price: 310 },
-  { game: "Free Fire", name: "610 Diamonds", price: 510 },
-  { game: "Free Fire", name: "850 Diamonds", price: 710 },
-  { game: "Free Fire", name: "1240 Diamonds", price: 1020 },
-  { game: "Free Fire", name: "1850 Diamonds", price: 1530 },
-  { game: "Free Fire", name: "2530 Diamonds", price: 2020 },
-  { game: "Free Fire", name: "5060 Diamonds", price: 4040 },
-  { game: "Free Fire", name: "10120 Diamonds", price: 8070 },
-  { game: "Free Fire", name: "Monthly Membership", price: 1070 },
-  { game: "Free Fire", name: "Weekly Membership", price: 220 },
+  // FREE FIRE
+  ...[
+    ["25 Diamonds",30],["50 Diamonds",55],
+    ["115 Diamonds",105],["240 Diamonds",210],
+    ["480 Diamonds",310],["610 Diamonds",510],
+    ["850 Diamonds",710],["1240 Diamonds",1020],
+    ["1850 Diamonds",1530],["2530 Diamonds",2020],
+    ["5060 Diamonds",4040],["10120 Diamonds",8070],
+    ["Monthly Membership",1070],["Weekly Membership",220]
+  ].map(([name,price]) => ({game:"freefire",name,price})),
 
-  // PUBG MOBILE UC
-  { game: "PUBG Mobile", name: "60 UC", price: 165 },
-  { game: "PUBG Mobile", name: "120 UC", price: 335 },
-  { game: "PUBG Mobile", name: "325 UC", price: 800 },
-  { game: "PUBG Mobile", name: "385 UC", price: 970 },
-  { game: "PUBG Mobile", name: "660 UC", price: 1550 },
-  { game: "PUBG Mobile", name: "985 UC", price: 2350 },
-  { game: "PUBG Mobile", name: "1320 UC", price: 3100 },
-  { game: "PUBG Mobile", name: "3850 UC", price: 7700 },
-  { game: "PUBG Mobile", name: "Prime 1 Month", price: 190 },
-  { game: "PUBG Mobile", name: "Prime Plus 1 Month", price: 1550 },
+  // PUBG MOBILE
+  ...[
+    ["60 UC",165],["120 UC",335],["325 UC",800],
+    ["385 UC",970],["660 UC",1550],["985 UC",2350],
+    ["1320 UC",3100],["3850 UC",7700],
+    ["Prime 1 Month",190],["Prime Plus 1 Month",1550]
+  ].map(([name,price]) => ({game:"pubg",name,price})),
 
-  // ROBLOX ROBUX
-  { game: "Roblox", name: "40 Robux", price: 130 },
-  { game: "Roblox", name: "80 Robux", price: 220 },
-  { game: "Roblox", name: "500 Robux", price: 950 },
-  { game: "Roblox", name: "1000 Robux", price: 1750 },
-  { game: "Roblox", name: "2000 Robux", price: 3500 },
-  { game: "Roblox", name: "5250 Robux", price: 8600 },
+  // ROBLOX
+  ...[
+    ["40 Robux",130],["80 Robux",220],
+    ["500 Robux",950],["1000 Robux",1750],
+    ["2000 Robux",3500],["5250 Robux",8600]
+  ].map(([name,price]) => ({game:"roblox",name,price})),
 
-  // FF UNIPIN
-  { game: "FF UniPin", name: "2000 Point Voucher", price: 2500 }
+  // UNIPIN
+  {game:"unipin",name:"2000 Point Voucher",price:2500}
 ];
+
+const gameNames = {
+  freefire:"FREE FIRE BD",
+  pubg:"PUBG MOBILE",
+  roblox:"ROBLOX",
+  unipin:"FF UNIPIN VOUCHER"
+};
 
 const paymentQRs = {
   eSewa: {
-    image: "WhatsApp Image 2026-11-27 at 17.22.08.jpeg",
-    title: "Pay with eSewa"
+    image:"WhatsApp Image 2026-11-27 at 17.22.08.jpeg",
+    title:"Pay with eSewa"
   },
   Khalti: {
-    image: "WhatsApp Image 2026-11-27 at 17.22.09.jpeg",
-    title: "Pay with Khalti"
+    image:"WhatsApp Image 2026-11-27 at 17.22.09.jpeg",
+    title:"Pay with Khalti"
   }
 };
+
+// Get selected game from URL
+const currentGame = new URLSearchParams(location.search).get("game");
+
+if (!gameNames[currentGame]) {
+  location.replace("index.html");
+}
+
+const gamePackages = packages.filter(
+  item => item.game === currentGame
+);
 
 let selectedPackage = null;
 let selectedPayment = null;
@@ -66,69 +74,55 @@ const message = document.getElementById("message");
 const receiptInput = document.getElementById("paymentReceipt");
 const orderForm = document.getElementById("orderForm");
 const uidInput = document.getElementById("uid");
+const total = document.getElementById("total");
 
-// Display all products grouped by game
-const games = [...new Set(packages.map(item => item.game))];
+// Display game name
+document.getElementById("gameTitle").textContent =
+  gameNames[currentGame];
 
-games.forEach(game => {
-  const section = document.createElement("section");
-  section.className = "game-section";
+// Account field settings
+if (currentGame === "roblox") {
+  uidInput.placeholder = "Enter Roblox username";
+} else if (currentGame === "unipin") {
+  uidInput.placeholder = "Not required for voucher";
+  uidInput.required = false;
+} else {
+  uidInput.placeholder = "Enter your Player UID";
+}
 
-  const heading = document.createElement("h2");
-  heading.textContent = game;
-  section.appendChild(heading);
+// Display ONLY selected game's products
+gamePackages.forEach(item => {
+  const card = document.createElement("div");
+  card.className = "product-card";
 
-  const grid = document.createElement("div");
-  grid.className = "products-grid";
+  const title = document.createElement("h3");
+  title.textContent = item.name;
 
-  packages
-    .filter(item => item.game === game)
-    .forEach(item => {
-      const card = document.createElement("div");
-      card.className = "product-card";
+  const price = document.createElement("p");
+  price.className = "price";
+  price.textContent = "Rs. " + item.price;
 
-      const title = document.createElement("h3");
-      title.textContent = item.name;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = "Select Package";
 
-      const price = document.createElement("p");
-      price.textContent = "Rs. " + item.price;
+  button.addEventListener("click", () => {
+    selectedPackage = item;
 
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = "Select Package";
+    selectedPackageText.textContent =
+      item.name + " - Rs. " + item.price;
 
-      button.addEventListener("click", () => {
-        selectedPackage = item;
+    total.textContent = "Total: Rs. " + item.price;
 
-        selectedPackageText.textContent =
-          item.game + " - " + item.name +
-          " - Rs. " + item.price;
+    document.querySelectorAll(".product-card")
+      .forEach(el => el.classList.remove("selected"));
 
-        // Change account input based on game
-        if (uidInput) {
-          if (item.game === "Roblox") {
-            uidInput.placeholder = "Enter Roblox username";
-          } else if (item.game === "FF UniPin") {
-            uidInput.placeholder = "Not required for voucher";
-          } else {
-            uidInput.placeholder = "Enter your Player UID";
-          }
-        }
+    card.classList.add("selected");
+    message.textContent = "";
+  });
 
-        message.textContent = "";
-
-        document.querySelectorAll(".product-card")
-          .forEach(card => card.classList.remove("selected"));
-
-        card.classList.add("selected");
-      });
-
-      card.append(title, price, button);
-      grid.appendChild(card);
-    });
-
-  section.appendChild(grid);
-  productsList.appendChild(section);
+  card.append(title, price, button);
+  productsList.appendChild(card);
 });
 
 // Select payment method
@@ -140,28 +134,23 @@ document.querySelectorAll("[data-payment]").forEach(button => {
     if (!payment) return;
 
     qrTitle.textContent = payment.title;
-    qrImage.hidden = false;
     qrAccount.textContent = "Sujal Shrestha";
     qrImage.src = payment.image;
+    qrImage.hidden = false;
     qrPayment.hidden = false;
 
     document.querySelectorAll("[data-payment]")
-      .forEach(btn => btn.classList.remove("active"));
+      .forEach(el => el.classList.remove("active"));
 
     button.classList.add("active");
     message.textContent = "";
   });
 });
 
-// QR image error handling
+// QR image error
 qrImage.addEventListener("error", () => {
   qrImage.hidden = true;
-  qrAccount.textContent =
-    "QR image not found. Check the filename.";
-});
-
-qrImage.addEventListener("load", () => {
-  qrImage.hidden = false;
+  qrAccount.textContent = "QR image not found. Check filename.";
 });
 
 // Submit order
@@ -170,15 +159,15 @@ orderForm.addEventListener("submit", async event => {
 
   try {
     if (!supabaseClient) {
-      throw new Error("Database connection is unavailable.");
+      throw new Error("Database connection unavailable.");
     }
 
     if (!selectedPackage) {
       throw new Error("Please select a package.");
     }
 
-    const isRoblox = selectedPackage.game === "Roblox";
-    const isUniPin = selectedPackage.game === "FF UniPin";
+    const isRoblox = currentGame === "roblox";
+    const isUniPin = currentGame === "unipin";
 
     const uid = uidInput.value.trim();
     const nickname =
@@ -186,88 +175,77 @@ orderForm.addEventListener("submit", async event => {
 
     const receipt = receiptInput.files[0];
 
-    // Account validation
     if (isRoblox) {
       if (!/^[a-zA-Z0-9_]{3,20}$/.test(uid)) {
         throw new Error("Enter a valid Roblox username.");
       }
-    } else if (isUniPin) {
-      // UniPin voucher does not require a player UID.
-    } else {
+    } else if (!isUniPin) {
       if (!/^\d{5,20}$/.test(uid)) {
         throw new Error("Enter a valid Player UID.");
       }
     }
 
     if (!selectedPayment) {
-      throw new Error("Please select eSewa or Khalti.");
+      throw new Error("Select eSewa or Khalti.");
     }
 
     if (!receipt) {
-      throw new Error("Please upload your payment screenshot.");
+      throw new Error("Upload payment screenshot.");
     }
 
-    const allowedTypes = [
-      "image/jpeg",
-      "image/png",
-      "image/webp"
-    ];
-
-    if (!allowedTypes.includes(receipt.type)) {
-      throw new Error("Upload a JPG, PNG or WebP image.");
+    if (!["image/jpeg","image/png","image/webp"].includes(receipt.type)) {
+      throw new Error("Upload JPG, PNG or WebP.");
     }
 
     if (receipt.size > 3 * 1024 * 1024) {
-      throw new Error("Screenshot must be smaller than 3 MB.");
+      throw new Error("Screenshot must be under 3 MB.");
     }
 
-    if (!window.crypto || !crypto.randomUUID) {
+    if (!crypto.randomUUID) {
       throw new Error("Secure upload requires HTTPS.");
     }
 
-    message.textContent =
-      "Uploading receipt and saving order...";
+    message.textContent = "Uploading receipt...";
 
     const extension = {
-      "image/jpeg": "jpg",
-      "image/png": "png",
-      "image/webp": "webp"
+      "image/jpeg":"jpg",
+      "image/png":"png",
+      "image/webp":"webp"
     }[receipt.type];
 
     const receiptPath =
       "receipts/" + crypto.randomUUID() + "." + extension;
 
-    // Upload receipt
     const { error: uploadError } = await supabaseClient
       .storage
       .from("payment-receipts")
       .upload(receiptPath, receipt, {
-        contentType: receipt.type,
-        upsert: false
+        contentType:receipt.type,
+        upsert:false
       });
 
     if (uploadError) throw uploadError;
 
-    // Save order
+    message.textContent = "Saving order...";
+
     const { data, error: orderError } = await supabaseClient
       .from("orders")
       .insert({
         player_uid: isUniPin ? "N/A" : uid,
         player_nickname: nickname || null,
         package_name:
-          selectedPackage.game + " - " + selectedPackage.name,
+          gameNames[currentGame] + " - " + selectedPackage.name,
         amount_npr: selectedPackage.price,
         payment_method: selectedPayment,
-        payment_status: "pending",
-        order_status: "pending",
-        receipt_path: receiptPath
+        payment_status:"pending",
+        order_status:"pending",
+        receipt_path:receiptPath
       })
       .select("id")
       .single();
 
     if (orderError) {
-      await supabaseClient
-        .storage
+      await supabaseClient.storage
         .from("payment-receipts")
         .remove([receiptPath]);
 
@@ -275,9 +253,8 @@ orderForm.addEventListener("submit", async event => {
     }
 
     message.textContent =
-      "Order submitted successfully! Order ID: " +
-      data.id +
-      ". Awaiting payment verification.";
+      "Order successful! Order ID: " + data.id +
+      ". Awaiting admin verification.";
 
     orderForm.reset();
 
@@ -285,19 +262,19 @@ orderForm.addEventListener("submit", async event => {
     selectedPayment = null;
 
     selectedPackageText.textContent =
-      "Please select a package first.";
+      "Please select a package.";
 
+    total.textContent = "Total: Rs. 0";
     qrPayment.hidden = true;
 
-    document.querySelectorAll("[data-payment]")
-      .forEach(button => button.classList.remove("active"));
-
     document.querySelectorAll(".product-card")
-      .forEach(card => card.classList.remove("selected"));
+      .forEach(el => el.classList.remove("selected"));
+
+    document.querySelectorAll("[data-payment]")
+      .forEach(el => el.classList.remove("active"));
 
   } catch (error) {
     console.error(error);
-    message.textContent =
-      error.message || "Something went wrong.";
+    message.textContent = error.message || "Something went wrong.";
   }
 });
