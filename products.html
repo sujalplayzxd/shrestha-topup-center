@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -160,6 +161,17 @@
     [hidden] {
       display: none !important;
     }
+
+    @media (max-width: 480px) {
+      header {
+        padding: 15px 4%;
+        font-size: 13px;
+      }
+
+      .order-box {
+        padding: 17px;
+      }
+    }
   </style>
 </head>
 
@@ -180,21 +192,34 @@
   <div id="productsList" class="products-grid"></div>
 
   <section class="order-box">
+
     <h2>📋 Order Details</h2>
 
     <p>Selected Package:</p>
     <strong id="selectedPackage">Please select a package.</strong>
 
+    <!-- Player details: Free Fire, PUBG and Roblox -->
     <div id="playerDetails">
+
       <p id="uidLabel">Player UID / Username</p>
-      <input id="uid" placeholder="Enter your Player ID">
+      <input
+        id="uid"
+        placeholder="Enter your Player ID"
+      >
 
       <p>Nickname (optional)</p>
-      <input id="nickname" placeholder="Enter nickname">
+      <input
+        id="nickname"
+        placeholder="Enter nickname"
+      >
+
     </div>
 
+    <!-- UniPin WhatsApp-only checkout -->
     <div id="whatsappSection" hidden>
+
       <p>WhatsApp Number</p>
+
       <input
         id="whatsappNumber"
         type="tel"
@@ -202,41 +227,62 @@
         placeholder="Enter your WhatsApp number"
         autocomplete="tel"
       >
+
       <small>Enter your 10-digit Nepal mobile number.</small>
+
     </div>
 
     <h3 id="total">Total: Rs. 0</h3>
 
+    <!-- Payment section for other games -->
     <div id="paymentSection">
+
       <h3>💳 Payment Methods</h3>
 
       <div class="payment-buttons">
-        <button type="button" data-payment="eSewa">eSewa</button>
-        <button type="button" data-payment="Khalti">Khalti</button>
+        <button type="button" data-payment="eSewa">
+          eSewa
+        </button>
+
+        <button type="button" data-payment="Khalti">
+          Khalti
+        </button>
       </div>
 
       <div id="qrPayment" hidden>
+
         <h3 id="qrTitle"></h3>
-        <img id="qrImage" alt="Payment QR code" hidden>
+
+        <img
+          id="qrImage"
+          alt="Payment QR code"
+          hidden
+        >
+
         <p id="qrAccount">Sujal Shrestha</p>
+
       </div>
 
       <p>Upload payment screenshot</p>
+
       <input
         type="file"
         id="paymentReceipt"
         accept="image/jpeg,image/png,image/webp"
-        required
       >
+
     </div>
 
     <form id="orderForm">
+
       <button type="submit" style="width:100%">
         SUBMIT ORDER
       </button>
+
     </form>
 
     <p id="message" role="status"></p>
+
   </section>
 
 </main>
@@ -246,7 +292,9 @@
   <p>Trusted Gaming Top-Up Store</p>
 </footer>
 
-<!-- Keep your existing Supabase initialization before script.js -->
+<!-- Supabase must load before your own JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
 <script src="script.js"></script>
 
 </body>
